@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>JASTEB - Daftar Harga & Pesan Otomatis</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+      font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Inter', sans-serif;
+      padding: 2rem 1rem;
+      color: #eef5ff;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* card utama */
+    .card {
+      background: rgba(18, 25, 45, 0.75);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      padding: 1.5rem 1.2rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255, 90, 30, 0.25);
+      box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s;
+    }
+
+    /* judul & efek api */
+    .title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff8c42, #ff2e00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.3px;
+      margin-bottom: 1.2rem;
+    }
+
+    .title span {
+      font-size: 2rem;
+    }
+
+    .list-jasteb {
+      margin: 1.5rem 0 0.8rem 0;
+    }
+
+    /* gaya box list seperti terminal */
+    .prelist {
+      background: #07111f;
+      border-radius: 1.8rem;
+      padding: 1.2rem 1rem;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      border-left: 4px solid #ff5e2e;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .prelist p {
+      margin: 0.35rem 0;
+      line-height: 1.5;
+      font-size: 0.95rem;
+      color: #d6e6ff;
+    }
+
+    .prelist .line-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .price-code {
+      background: #0e1625;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-weight: 500;
+      color: #ffb347;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border-color: #ff642e30;
+    }
+
+    .badge-fire {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #ff884d;
+    }
+
+    /* grid tombol buy */
+    .btn-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn-buy {
+      background: linear-gradient(95deg, #1f2a48, #121a2f);
+      border: 1px solid #ff6a2e;
+      color: #fff2e6;
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      font-family: inherit;
+    }
+
+    .btn-buy:hover {
+      background: linear-gradient(95deg, #ff5e2e, #e63e00);
+      border-color: #ffb37c;
+      transform: scale(1.02);
+      box-shadow: 0 8px 18px rgba(255, 70, 0, 0.3);
+    }
+
+    .btn-buy:active {
+      transform: scale(0.97);
+    }
+
+    /* list lainnya */
+    .other-list {
+      margin-top: 1.6rem;
+    }
+
+    .other-item {
+      background: #0b1020b3;
+      border-radius: 1.2rem;
+      padding: 0.9rem 1rem;
+      margin-top: 0.8rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+      border: 1px solid #ff5e2e40;
+    }
+
+    .wa-link-block {
+      background: #0f172ae0;
+      border-radius: 1.8rem;
+      padding: 1rem 1.2rem;
+      margin-top: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .wa-button {
+      background: #25D366;
+      color: #0a1a1f;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 40px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .wa-button:hover {
+      background: #20bd59;
+      transform: scale(1.02);
+    }
+
+    .link-channel {
+      color: #ffb37c;
+      text-decoration: none;
+      border-bottom: 1px dashed #ff7a42;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      opacity: 0.7;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 540px) {
+      .btn-grid {
+        justify-content: center;
+      }
+      .btn-buy {
+        width: 100%;
+        justify-content: center;
+      }
+      .prelist p {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- CARD UTAMA DAFTAR JASTEB -->
+  <div class="card">
+    <div class="title">
+      <span>🔥</span> JASTEB PREMIUM
+    </div>
+
+    <!-- LIST JASTEB FADZNESIA utama dengan format khas -->
+    <div class="list-jasteb">
+      <div class="prelist">
+        <div class="badge-fire">┌──🔥</div>
+        <p class="line-item"><span class="price-code">5K = 50+ RESS</span></p>
+        <p class="line-item"><span class="price-code">10K = 100+ RESS</span></p>
+        <p class="line-item"><span class="price-code">20K = 200+ RESS</span></p>
+        <p class="line-item"><span class="price-code">30K = 300+ RESS</span></p>
+        <p class="line-item"><span class="price-code">40K = 400+ RESS</span></p>
+        <p class="line-item"><span class="price-code">50K = 520+ RESS</span></p>
+        <p class="line-item"><span class="price-code">70K = TEBAR FULL SEHARIAN</span></p>
+        <p class="line-item"><span class="price-code">DAN SETERUS NYA``</span></p>
+        <div>└──────────────────</div>
+      </div>
+    </div>
+
+    <!-- TOMBOL BUY berdasarkan setiap paket utama -->
+    <div class="btn-grid">
+      <button class="btn-buy" data-paket="5K = 50+ RESS">🛒 Buy 5K</button>
+      <button class="btn-buy" data-paket="10K = 100+ RESS">🛒 Buy 10K</button>
+      <button class="btn-buy" data-paket="20K = 200+ RESS">🛒 Buy 20K</button>
+      <button class="btn-buy" data-paket="30K = 300+ RESS">🛒 Buy 30K</button>
+      <button class="btn-buy" data-paket="40K = 400+ RESS">🛒 Buy 40K</button>
+      <button class="btn-buy" data-paket="50K = 520+ RESS">🛒 Buy 50K</button>
+      <button class="btn-buy" data-paket="70K = TEBAR FULL SEHARIAN">🛒 Buy 70K</button>
+      <button class="btn-buy" data-paket="DAN SETERUS NYA (Custom)">🛒 Buy Lainnya</button>
+    </div>
+
+    <!-- LIST LAINNYA (sewa panel, open team dll) -->
+    <div class="other-list">
+      <div class="prelist" style="border-left-color: #ffaa33;">
+        <div class="badge-fire">┌──🔥</div>
+        <div>LIST LAINNYA</div>
+        <div>🔥⟶</div>
+        <p>│  - <strong>SEWA PANEL</strong></p>
+        <p>│  - <strong>OPEN PANEL JASTEB</strong></p>
+        <p>│  - <strong>OPEN JASTEB</strong></p>
+        <p>│  - <strong>OPEN TEAM JASTEB</strong></p>
+        <p>│  - <strong>OPEN TEAM RESS</strong></p>
+        <p>│  - <strong>PT JASTEB</strong></p>
+        <div>└──────────────────</div>
+      </div>
+    </div>
+
+    <!-- Tombol untuk list lainnya (bisa juga langsung dengan pesan custom) -->
+    <div class="btn-grid" style="margin-top: 10px;">
+      <button class="btn-buy" data-paket="SEWA PANEL (info lebih lanjut)">📦 SEWA PANEL</button>
+      <button class="btn-buy" data-paket="PANEL JASTEB (nego/reseller)">⚙️  PANEL</button>
+      <button class="btn-buy" data-paket="JASTEB (join affiliate)">🔥  JASTEB</button>
+      <button class="btn-buy" data-paket=" TEAM JASTEB (kerjasama tim)">👥 TEAM JASTEB</button>
+      <button class="btn-buy" data-paket="TEAM RESS (partner ress)">📈  TEAM RESS</button>
+      <button class="btn-buy" data-paket="PT JASTEB (jasteb)">🏢 PT JASTEB</button>
+    </div>
+
+    <!-- Link WA, Channel, Grup Warung -->
+    <div class="wa-link-block">
+      <div style="font-weight: 500;">📞 *CHAT WA DI BAWAH*</div>
+      <a href="https://wa.me/6283829115208?text=Halo%20kak%2C%20saya%20tertarik%20JASTEB" target="_blank" class="wa-button">💬 Chat WhatsApp</a>
+    </div>
+    <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;">
+      <div><span style="opacity:0.8;">⭐ ALL TESTI :</span> <a href="https://whatsapp.com/channel/0029Vb7e9e0LtOjK89Xt9f2w" target="_blank" class="link-channel">Klik Testimoni</a></div>
+      <div><span style="opacity:0.8;">🍜 WARUNG UNCHEK/JASTEB :</span> <a href="https://chat.whatsapp.com/GwSIRWacIZhD7FNNkAbotR?mode=gi" target="_blank" class="link-channel">Join Grup WA</a></div>
+    </div>
+  </div>
+  <footer>
+    ⚡ Tekan tombol BUY untuk langsung menghubungi WhatsApp dengan pesan otomatis "Bang Mau Beli Jasteb [paket] Harga 5k ketikan otomatis" sesuai format.
+  </footer>
+</div>
+
+<script>
+  // Nomor tujuan WhatsApp (sudah ditentukan)
+  const WA_NUMBER = '6283829115208';   // tanpa '+' atau '62' format internasional
+  
+  /**
+   * Membuat pesan otomatis sesuai permintaan:
+   * "Bang Mau Beli Jasteb Harga 5k ketikan otomatis ketika memencet buy"
+   * Namun karena ada beberapa paket, kita buat dinamis:
+   * Format dasar: "Bang Mau Beli Jasteb {deskripsi_paket} (otomatis dari tombol)"
+   * Tapi sesuai contoh: untuk harga 5k => "Bang Mau Beli Jasteb Harga 5k"
+   * untuk 10k => "Bang Mau Beli Jasteb Harga 10k"
+   * untuk 20K => "Bang Mau Beli Jasteb Harga 20k"
+   * untuk layanan lain: "Bang Mau Beli Jasteb [Nama Layanan]"
+   * serta tambahan "ketikan otomatis" sebagai kesan.
+   */
+  function generateWaMessage(paketRaw) {
+    // Normalisasi paket agar rapi
+    let paketTrim = paketRaw.trim();
+    
+    // Deteksi paket utama berdasarkan harga (5K,10K,20K,30K,40K,50K,70K)
+    // Gunakan regex untuk menangkap angka & satuan K
+    const lowerPaket = paketTrim.toLowerCase();
+    
+    // Jika paket mengandung angka dan 'K' dan ress
+    let customMessage = "";
+    
+    if (lowerPaket.includes('5k') || paketTrim.includes('5K')) {
+      customMessage = "Bang Mau Beli Jasteb Harga 5k";
+    } 
+    else if (lowerPaket.includes('10k')) {
+      customMessage = "Bang Mau Beli Jasteb Harga 10k";
+    }
+    else if (lowerPaket.includes('20k')) {
+      customMessage = "Bang Mau Beli Jasteb Harga 20k";
+    }
+    else if (lowerPaket.includes('30k')) {
+      customMessage = "Bang Mau Beli Jasteb Harga 30k";
+    }
+    else if (lowerPaket.includes('40k')) {
+      customMessage = "Bang Mau Beli Jasteb Harga 40k";
+    }
+    else if (lowerPaket.includes('50k')) {
+      customMessage = "Bang Mau Beli Jasteb Harga 50k";
+    }
+    else if (lowerPaket.includes('70k')) {
+      customMessage = "Bang Mau Beli Jasteb Harga 70k (TEBAR FULL SEHARIAN)";
+    }
+    else if (lowerPaket.includes('sewa panel')) {
+      customMessage = "Bang Mau SEWA PANEL, minta info detail harga & ketentuan";
+    }
+    else if (lowerPaket.includes('open panel jasteb')) {
+      customMessage = "Bang Mau Beli PANEL JASTEB, minat jadi reseller jasteb";
+    }
+    else if (lowerPaket.includes('open jasteb')) {
+      customMessage = "Bang Mau Beli JASTEB (join affiliate/jasa)";
+    }
+    else if (lowerPaket.includes('open team jasteb')) {
+      customMessage = "Bang Mau Beli TEAM JASTEB, mau gabung tim";
+    }
+    else if (lowerPaket.includes('open team ress')) {
+      customMessage = "Bang Mau Beli TEAM RESS, mau join team ress";
+    }
+    else if (lowerPaket.includes('pt jasteb')) {
+      customMessage = "Bang Mau Beli  PT JASTEB, untuk PT jasteb";
+    }
+    else if (lowerPaket.includes('dan seterusnya')) {
+      customMessage = "Bang Mau Beli Jasteb untuk paket CUSTOM / SETERUSNYA, mohon info lebih lanjut";
+    }
+    else {
+      // fallback: menggunakan deskripsi asli dari tombol
+      // Bersihkan agar tidak terlalu panjang
+      let shortDesc = paketTrim.length > 40 ? paketTrim.substring(0,40)+"..." : paketTrim;
+      customMessage = `Bang Mau Beli ${shortDesc}`;
+    }
+    
+    // Tambahkan sentuhan "ketikan otomatis" sesuai keinginan (biar seperti template)
+    // Tapi tetap menjaga agar tidak double. Diberi embel2 " (otomatis)"
+    if (!customMessage.toLowerCase().includes("ketikan otomatis")) {
+      // sesuai permintaan: "ketikan otomatis ketika memencet buy" kita tambahkan di akhir
+      customMessage = customMessage + " (kirim otomatis via tombol)";
+    }
+    
+    // encode untuk URL
+    return encodeURIComponent(customMessage);
+  }
+  
+  // Fungsi untuk redirect ke WhatsApp dengan pesan custom
+  function redirectToWA(paketLabel) {
+    const messageText = generateWaMessage(paketLabel);
+    const waUrl = `https://wa.me/${WA_NUMBER}?text=${messageText}`;
+    window.open(waUrl, '_blank');
+  }
+  
+  // Ambil semua tombol dengan class .btn-buy dan tambahkan event listener
+  const allBuyButtons = document.querySelectorAll('.btn-buy');
+  allBuyButtons.forEach(button => {
+    // ambil data-paket atau jika tidak ada, ambil innerText (buat jaga2)
+    let paketValue = button.getAttribute('data-paket');
+    if (!paketValue) {
+      // fallback: gunakan teks tombol setelah icon
+      let rawText = button.innerText;
+      // hapus icon 🛒 dan spasi berlebih
+      paketValue = rawText.replace(/🛒/g, '').replace(/Buy/i, '').trim();
+      if(paketValue === "") paketValue = "Paket Jasteb";
+    }
+    
+    // Event click
+    button.addEventListener('click', (e) => {
+      e.preventDefault();
+      redirectToWA(paketValue);
+    });
+  });
+  
+  // OPSI TAMBAHAN: Untuk link WA yang sudah ada di bagian bawah "Chat WhatsApp"
+  // biar tetap fleksibel namun tetap mempertahankan default text yang sudah di set di href.
+  // Namun kita bisa juga override agar ketika dari tombol chat manual tetap mengirim pesan generic?
+  // Tapi tidak perlu, karena user bisa langsung klik WA. Yang penting tombol buy sudah berfungsi sempurna.
+  
+  // Supaya pengalaman lebih maksimal, jika tombol buy untuk "list lainnya" seperti sewa panel dll,
+  // sudah tercover oleh data-paket yang sesuai. Sehingga pesan yang di generate akan sesuai dengan "Bang Mau SEWA PANEL ..."
+  console.log("Ready! Tombol buy mengarahkan ke WA dengan pesan otomatis sesuai paket.");
+</script>
+</body>
+</html>
